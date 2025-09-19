@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print-Doc AI - Ihr KI-Drucker-Support</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; background-color: #f8f9fa; color: #343a40; line-height: 1.6; }
+        .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #dee2e6; }
+        .logo { font-size: 24px; font-weight: 700; color: #0056b3; }
+        nav a { margin-left: 25px; text-decoration: none; color: #495057; font-weight: 500; transition: color 0.2s ease; }
+        nav a:hover { color: #0056b3; }
+        .hero { text-align: center; padding: 100px 20px; background-color: #ffffff; border-radius: 8px; margin-top: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .hero h1 { font-size: 48px; margin-bottom: 15px; color: #212529; }
+        .hero p { font-size: 20px; color: #6c757d; margin-bottom: 30px; }
+        .cta-button { display: inline-block; background-color: #007bff; color: #ffffff; padding: 15px 35px; font-size: 18px; font-weight: bold; text-decoration: none; border-radius: 5px; transition: background-color 0.3s ease, transform 0.2s ease; }
+        .cta-button:hover { background-color: #0056b3; transform: translateY(-3px); }
+        .microcopy { font-size: 14px; color: #6c757d; margin-top: 10px; }
+        .section { padding: 80px 0; text-align: center; }
+        .section-title { font-size: 36px; margin-bottom: 50px; color: #343a40; }
+        .features-grid, .how-it-works-grid { display: flex; justify-content: space-around; gap: 30px; }
+        .feature, .step { flex-basis: 30%; }
+        .feature-icon, .step-number { font-size: 48px; color: #007bff; }
+        .feature h3, .step h3 { font-size: 22px; margin-top: 20px; }
+        .feature p, .step p { color: #495057; }
+        .testimonial-section { background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .testimonial { max-width: 600px; margin: 0 auto; }
+        .testimonial blockquote { font-size: 20px; font-style: italic; color: #495057; border-left: 4px solid #007bff; padding-left: 20px; margin: 0; }
+        .testimonial-author { margin-top: 20px; font-weight: bold; color: #343a40; }
+        footer { text-align: center; padding: 40px 0; margin-top: 40px; border-top: 1px solid #dee2e6; background-color: #e9ecef; }
+        footer p { margin: 0; color: #6c757d; }
+        footer a { color: #6c757d; margin: 0 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Print-Doc AI</div>
+            <nav>
+                <a href="#" onclick="showAlert('Wie es funktioniert')">Wie es funktioniert</a>
+                <a href="#" onclick="showAlert('Features')">Features</a>
+                <a href="#" onclick="showAlert('Preise')">Preise</a>
+                <a href="#" onclick="showAlert('Login')">Mein Konto</a>
+            </nav>
+        </header>
+    </div>
+    <main class="container">
+        <section class="hero">
+            <h1>Schluss mit Drucker-Frust und kryptischen Fehlercodes.</h1>
+            <p>Ihre Drucker-Fehlermeldung in 3 einfachen Schritten gelöst.<br>Starten Sie jetzt Ihre kostenlose KI-Analyse.</p>
+            <a href="diagnose.html" class="cta-button">Jetzt kostenlos Fehlerdiagnose starten</a>
+            <p class="microcopy">Keine Registrierung erforderlich.</p>
+        </section>
+        <section class="section">
+            <h2 class="section-title">Nie wieder im Handbuch blättern</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">📷</div>
+                    <h3>Fehlercode-Scan per Kamera</h3>
+                    <p>Rätselraten beendet. Halten Sie Ihre Smartphone-Kamera auf das Druckerdisplay oder die Fehlermeldung. Unsere KI erkennt das Problem in Sekunden.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">▶️</div>
+                    <h3>Personalisierte Video-Anleitungen</h3>
+                    <p>Wir übersetzen Technik-Kauderwelsch in klare, verständliche Schritte. Sie erhalten eine kurze Video-Anleitung, die genau auf Ihr Problem zugeschnitten ist.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💬</div>
+                    <h3>Soforthilfe rund um die Uhr</h3>
+                    <p>Ihr Problem wartet nicht bis Montag 9 Uhr – unsere KI auch nicht. Erhalten Sie rund um die Uhr Hilfe, ohne Warteschleife oder teure Hotlines.</p>
+                </div>
+            </div>
+        </section>
+        <section class="section" style="background-color: #e9ecef; border-radius: 8px;">
+            <div class="container">
+                <h2 class="section-title">In 60 Sekunden zur Lösung: So einfach geht's</h2>
+                <div class="how-it-works-grid">
+                    <div class="step">
+                        <div class="step-number">1.</div>
+                        <h3>Problem beschreiben</h3>
+                        <p>Machen Sie ein Foto des Fehlers oder tippen Sie die Meldung einfach in unser System ein.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2.</div>
+                        <h3>KI analysieren lassen</h3>
+                        <p>Unsere KI gleicht Ihr Problem mit tausenden bekannten Lösungen und Herstellermodellen ab.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3.</div>
+                        <h3>Anleitung erhalten</h3>
+                        <p>Sie bekommen eine maßgeschneiderte, einfache Schritt-für-Schritt-Anleitung, die Ihr Problem behebt.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section testimonial-section">
+            <h2 class="section-title">Was unsere Nutzer sagen</h2>
+            <div class="testimonial">
+                <blockquote>"Der Fehlercode 101 hat mich wahnsinnig gemacht. Der Support war nicht erreichbar. Mit Print-Doc AI habe ich ein Foto gemacht und zwei Minuten später lief der Drucker wieder. Absolut unglaublich und dazu noch kostenlos!"</blockquote>
+                <p class="testimonial-author">- Julia S. aus Beverungen</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Print-Doc AI Prototyp. Erstellt für das Syntax Institut.</p>
+            <p>
+                <a href="#" onclick="showAlert('Impressum')">Impressum</a>
+                <a href="#" onclick="showAlert('Datenschutz')">Datenschutz</a>
+                <a href="#" onclick="showAlert('Kontakt')">Kontakt</a>
+            </p>
+        </div>
+    </footer>
+    <script>
+        function showAlert(message) {
+            alert("Prototyp-Klick: Die Aktion '" + message + "' wurde ausgelöst. Hier würde man auf eine neue Seite weitergeleitet werden.");
+        }
+    </script>
+</body>
+</html>
