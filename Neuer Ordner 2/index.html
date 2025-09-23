@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print-Doc AI - Ihr KI-Drucker-Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; 
+            background-color: #f0f2f5;
+            color: #343a40; 
+            line-height: 1.6; 
+            overflow-x: hidden;
+        }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 15px 0; 
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 26px; font-weight: 700; color: #007bff; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+        nav { display: flex; align-items: center; }
+        nav a { 
+            margin-left: 30px; 
+            text-decoration: none; 
+            color: #555; 
+            font-weight: 500; 
+            font-size: 15px;
+            transition: color 0.3s ease, transform 0.2s ease; 
+        }
+        nav a:hover { color: #007bff; transform: translateY(-2px); }
+        #google_translate_element { margin-left: 30px; }
+        .skiptranslate { display: none !important; }
+        body { top: 0 !important; }
+
+        .hero { 
+            position: relative;
+            text-align: center; 
+            padding: 150px 20px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1549646002-f19b2512dd46?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center/cover;
+            color: #ffffff;
+            border-radius: 12px; 
+            margin-top: 25px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+        .hero h1 { 
+            font-size: 58px; 
+            margin-bottom: 20px; 
+            line-height: 1.2;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero p { 
+            font-size: 22px; 
+            color: #e0e0e0; 
+            margin-bottom: 40px; 
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-button { 
+            display: inline-block; 
+            background-color: #28a745;
+            color: #ffffff; 
+            padding: 18px 45px;
+            font-size: 20px; 
+            font-weight: 600; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease; 
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        }
+        .cta-button:hover { background-color: #218838; transform: translateY(-5px); box-shadow: 0 8px 20px rgba(40, 167, 69, 0.6); }
+        
+        .section { 
+            padding: 80px 20px; 
+            text-align: center; 
+            margin-top: 40px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+        .section-title { 
+            font-size: 42px; 
+            margin-bottom: 60px; 
+            color: #212529; 
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #007bff;
+            border-radius: 2px;
+        }
+        .how-it-works .steps-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .how-it-works .step {
+            flex: 1;
+            min-width: 280px;
+            padding: 30px;
+        }
+        .how-it-works .step .icon {
+            font-size: 50px;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        .how-it-works .step h3 {
+            font-size: 22px;
+            color: #212529;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .testimonial-section { background-color: #e9ecef; }
+        .testimonial { max-width: 700px; margin: 0 auto; }
+        .testimonial blockquote { 
+            font-size: 24px; 
+            font-style: italic; 
+            color: #495057; 
+            border-left: 6px solid #007bff; 
+            padding-left: 25px; 
+            margin: 0 0 20px 0; 
+            line-height: 1.4;
+            text-align: left;
+        }
+        .testimonial-author { 
+            margin-top: 25px; 
+            font-weight: 600; 
+            color: #343a40; 
+            font-size: 18px;
+            text-align: right;
+        }
+
+        footer { text-align: center; padding: 40px 0; margin-top: 40px; border-top: 1px solid #dee2e6; background-color: #e9ecef; }
+        footer p { margin: 10px 0; color: #6c757d; }
+        footer a { color: #6c757d; margin: 0 10px; text-decoration: none; }
+        .social-icons { margin: 20px 0; }
+        .social-icons a {
+            font-size: 28px;
+            margin: 0 18px;
+            color: #6c757d;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        .social-icons a:hover {
+            color: #007bff;
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="prototyp.html" class="logo">Print-Doc AI</a>
+            <nav>
+                <a href="features.html">Features</a>
+                <a href="preise.html">Preise</a>
+                <a href="#" onclick="alert('Login-Funktion in Entwicklung.')">Mein Konto</a>
+                <div id="google_translate_element"></div>
+            </nav>
+        </header>
+    </div>
+    <main class="container">
+        <section class="hero">
+            <h1>Schluss mit Drucker-Frust und kryptischen Fehlercodes.</h1>
+            <p>Ihre Drucker-Fehlermeldung in 3 einfachen Schritten gelöst.<br>Starten Sie jetzt Ihre kostenlose KI-Analyse.</p>
+            <a href="diagnose.html" class="cta-button">Jetzt kostenlos Fehlerdiagnose starten</a>
+        </section>
+        
+        <section class="section how-it-works">
+            <h2 class="section-title">Wie es funktioniert</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="icon"><i class="fas fa-camera"></i></div>
+                    <h3>1. Fehler erfassen</h3>
+                    <p>Wählen Sie den Fehlercode manuell oder scannen Sie ihn einfach per Kamera ab.</p>
+                </div>
+                <div class="step">
+                    <div class="icon"><i class="fas fa-brain"></i></div>
+                    <h3>2. KI analysiert</h3>
+                    <p>Unsere intelligente KI analysiert den Fehlercode und Ihr Druckermodell in Sekundenschnelle.</p>
+                </div>
+                <div class="step">
+                    <div class="icon"><i class="fas fa-tools"></i></div>
+                    <h3>3. Problem lösen</h3>
+                    <p>Erhalten Sie eine klare Schritt-für-Schritt-Anleitung mit Video und optionaler Sprachausgabe.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section testimonial-section">
+            <h2 class="section-title">Was unsere Nutzer sagen</h2>
+            <div class="testimonial">
+                <blockquote>"Der Fehlercode 101 hat mich wahnsinnig gemacht. Mit Print-Doc AI habe ich die Lösung in zwei Minuten gefunden und der Drucker lief wieder. Absolut unglaublich!"</blockquote>
+                <p class="testimonial-author">- J. S. aus Berlin</p>
+            </div>
+        </section>
+
+    </main>
+    <footer>
+        <div class="container">
+            <p>
+                <a href="impressum.html">Impressum</a> | 
+                <a href="datenschutz.html">Datenschutz</a> | 
+                <a href="kontakt.html">Kontakt</a>
+            </p>
+            <div class="social-icons">
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2025 Print-Doc AI Prototyp. Erstellt für das Syntax Institut.</p>
+        </div>
+    </footer>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+          new google.translate.TranslateElement({pageLanguage: 'de', includedLanguages: 'de,en,es,ar,zh-CN', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

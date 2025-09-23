@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lösung gefunden! - Print-Doc AI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; margin: 0; background-color: #f0f2f5; color: #343a40; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; background-color: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .logo { font-size: 26px; font-weight: 700; color: #007bff; text-transform: uppercase; letter-spacing: 1px; }
+        nav a { margin-left: 30px; text-decoration: none; color: #555; font-weight: 500; font-size: 15px; }
+        .solution-box { padding: 50px; background-color: #ffffff; border-radius: 12px; margin-top: 40px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .solution-box h1 { font-size: 38px; color: #28a745; margin-bottom: 15px; font-weight: 700; }
+        .solution-box p { font-size: 18px; color: #6c757d; margin-bottom: 30px; }
+        .steps h3 { font-size: 24px; font-weight: 600; margin-bottom: 20px; }
+        .steps ol { padding-left: 25px; }
+        .steps li { font-size: 18px; margin-bottom: 20px; line-height: 1.7; }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin-top: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .warning { margin-top: 40px; padding: 20px; background-color: #fff3cd; border: 1px solid #ffeeba; border-radius: 8px; color: #856404; font-weight: 500; }
+        .feedback { text-align: center; margin-top: 40px; }
+        .button { display: inline-block; color: #ffffff; padding: 12px 25px; font-size: 16px; text-decoration: none; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; transition: transform 0.2s ease; }
+        .button:hover { transform: translateY(-3px); }
+        .button.yes { background-color: #28a745; }
+        .button.no { background-color: #dc3545; margin-left: 15px; }
+        .read-aloud-button { background-color: #17a2b8; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+             <a href="prototyp.html" class="logo" style="text-decoration:none;">Print-Doc AI</a>
+            <nav>
+                <a href="features.html">Features</a>
+                <a href="preise.html">Preise</a>
+                <a href="#" onclick="alert('Login-Funktion in Entwicklung.')">Mein Konto</a>
+            </nav>
+        </header>
+    </div>
+    <main class="container">
+        <div class="solution-box">
+            <h1>Analyse abgeschlossen!</h1>
+            <p id="solution-subtitle"></p>
+            <div class="steps" id="solution-text">
+                <h3>Bitte führen Sie die folgenden Schritte aus:</h3>
+                <ol id="solution-steps"></ol>
+            </div>
+            <div style="text-align: center;">
+                <button class="button read-aloud-button" id="read-aloud-btn">🔊 Anleitung vorlesen</button>
+            </div>
+            <div class="video-wrapper" id="video-container"></div>
+            <div class="warning">
+                <strong>Wichtiger Hinweis:</strong> Diese KI-generierte Anleitung ist ein Vorschlag. Konsultieren Sie für Ihr spezifisches Gerätemodell immer das offizielle Hersteller-Handbuch.
+            </div>
+            <div class="feedback">
+                <h3>Hat diese Anleitung Ihr Problem gelöst?</h3>
+                <button class="button yes" onclick="alert('Vielen Dank für Ihr Feedback!')">Ja, hat es!</button>
+                <button class="button no" onclick="alert('Schade. Wir leiten Sie an weitere Optionen weiter.')">Nein, leider nicht.</button>
+            </div>
+        </div>
+    </main>
+    <script>
+        const solutions = {
+            '101': { subtitle: "Lösung für <strong>Fehlercode 101: Papierstau</strong>", steps: ["Schalten Sie den Drucker aus und trennen Sie ihn vom Strom.","Öffnen Sie die vordere Abdeckung und entfernen Sie vorsichtig gestautes Papier.","Schließen Sie die Abdeckung und starten Sie den Drucker neu."], videoUrl: "https://www.youtube.com/embed/WSfqYiBWl30" },
+            '100': { subtitle: "Lösung für <strong>Fehlercode 100: Druckerpatrone leer</strong>", steps: ["Öffnen Sie die Abdeckung zu den Druckerpatronen.","Entnehmen Sie die leere Patrone und setzen Sie die neue ein.","Schließen Sie die Abdeckung. Der Drucker erkennt die neue Patrone."], videoUrl: "https://www.youtube.com/embed/OQxdWM8kBkw" },
+            '102': { subtitle: "Lösung für <strong>Fehlercode 102: DIN A4 nachfüllen</strong>", steps: ["Ziehen Sie die Papierkassette aus dem Drucker.","Legen Sie einen Stapel DIN A4 Papier ein.","Schieben Sie die Kassette wieder in den Drucker."], videoUrl: "https://www.youtube.com/embed/RAuFfBJuCY0" }
+        };
+        window.onload = function() {
+            const errorCode = localStorage.getItem('selectedErrorCode') || '101';
+            const solution = solutions[errorCode];
+            document.getElementById('solution-subtitle').innerHTML = solution.subtitle;
+            const stepsList = document.getElementById('solution-steps');
+            stepsList.innerHTML = '';
+            solution.steps.forEach(step => {
+                const li = document.createElement('li');
+                li.textContent = step;
+                stepsList.appendChild(li);
+            });
+            const videoContainer = document.getElementById('video-container');
+            videoContainer.innerHTML = `<iframe src="${solution.videoUrl}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        };
+        document.addEventListener('DOMContentLoaded', function() {
+            const readAloudButton = document.getElementById('read-aloud-btn');
+            const solutionTextElement = document.getElementById('solution-text');
+            if ('speechSynthesis' in window) {
+                readAloudButton.addEventListener('click', function() {
+                    if (window.speechSynthesis.speaking) {
+                        window.speechSynthesis.cancel();
+                        readAloudButton.innerHTML = '🔊 Anleitung vorlesen';
+                        return;
+                    }
+                    const textToRead = solutionTextElement.innerText;
+                    const utterance = new SpeechSynthesisUtterance(textToRead);
+                    const currentLang = document.documentElement.lang || 'de-DE';
+                    utterance.lang = currentLang;
+                    utterance.onstart = function() { readAloudButton.innerHTML = '⏹️ Stopp'; }
+                    utterance.onend = function() { readAloudButton.innerHTML = '🔊 Anleitung vorlesen'; }
+                    window.speechSynthesis.speak(utterance);
+                });
+            } else {
+                readAloudButton.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

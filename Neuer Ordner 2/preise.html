@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preise - Print-Doc AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; margin: 0; background-color: #f0f2f5; color: #343a40; text-align: center; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; background-color: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .logo { font-size: 26px; font-weight: 700; color: #007bff; text-transform: uppercase; letter-spacing: 1px; }
+        nav a { margin-left: 30px; text-decoration: none; color: #555; font-weight: 500; font-size: 15px; }
+        .page-title { padding-top: 40px; }
+        .page-title h1 { font-size: 42px; font-weight: 700; }
+        .page-title p { font-size: 18px; color: #6c757d; max-width: 600px; margin: 10px auto 40px auto; }
+        .pricing-table { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .plan { background-color: #fff; border: 1px solid #dee2e6; border-radius: 12px; padding: 40px; width: 300px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .plan:hover { transform: translateY(-10px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+        .plan.featured { border: 2px solid #007bff; }
+        .plan h2 { font-size: 24px; color: #007bff; font-weight: 600; }
+        .plan .price { font-size: 48px; font-weight: 700; margin: 20px 0; }
+        .plan ul { list-style: none; padding: 0; margin-bottom: 30px; text-align: left; }
+        .plan li { margin-bottom: 15px; }
+        .plan li i { color: #28a745; margin-right: 10px; }
+        .button { background-color: #007bff; color: #fff; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: 600; display: block; transition: background-color 0.3s ease; }
+        .button:hover { background-color: #0056b3; }
+        .plan.featured .button { background-color: #28a745; }
+        .plan.featured .button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="prototyp.html" class="logo" style="text-decoration:none;">Print-Doc AI</a>
+            <nav>
+                <a href="features.html">Features</a>
+                <a href="preise.html">Preise</a>
+                <a href="#" onclick="alert('Login-Funktion in Entwicklung.')">Mein Konto</a>
+            </nav>
+        </header>
+        <div class="page-title">
+            <h1>Unsere Preise</h1>
+            <p>Wählen Sie den Plan, der am besten zu Ihnen passt. Einfach, fair und transparent.</p>
+        </div>
+        <div class="pricing-table">
+            <div class="plan">
+                <h2>Basis</h2>
+                <div class="price">Kostenlos</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i><strong>3</strong> KI-Diagnosen pro Monat</li>
+                    <li><i class="fas fa-check-circle"></i>Standard-Lösungsvorschläge</li>
+                    <li><i class="fas fa-check-circle"></i>E-Mail-Support</li>
+                </ul>
+                <a href="#" class="button">Jetzt starten</a>
+            </div>
+            <div class="plan featured">
+                <h2>Plus</h2>
+                <div class="price">1,99€</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i><strong>Unbegrenzt</strong> Analysen pro Monat</li>
+                    <li><i class="fas fa-check-circle"></i>Lösungen mit Videos</li>
+                    <li><i class="fas fa-check-circle"></i>Priorisierter E-Mail-Support</li>
+                    <li><i class="fas fa-check-circle"></i>Diagnose-Verlauf speichern</li>
+                </ul>
+                <a href="#" class="button">Plus wählen</a>
+            </div>
+            <div class="plan">
+                <h2>Business</h2>
+                <div class="price">29,99€</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i>Alle "Plus"-Funktionen</li>
+                    <li><i class="fas fa-check-circle"></i>Support für bis zu 10 Geräte</li>
+                    <li><i class="fas fa-check-circle"></i>Telefon- & Chat-Support</li>
+                    <li><i class="fas fa-check-circle"></i>Nutzungs-Statistiken</li>
+                </ul>
+                <a href="#" class="button">Anfragen</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
